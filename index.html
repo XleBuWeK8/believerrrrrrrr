@@ -1,0 +1,934 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#0D0D0D;
+  color:white;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  padding:25px 8vw;
+  display:flex;
+  justify-content:space-between;
+  background:rgba(13,13,13,0.6);
+  backdrop-filter:blur(10px);
+  z-index:100;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+}
+
+.logo img{
+   height:26px; /* меняй размер тут */
+  opacity: 0.95;
+  width:auto;
+  display:block;
+}
+
+nav a{
+  margin-left:30px;
+  text-decoration:none;
+  color:white;
+  opacity:0.7;
+}
+nav a:hover{
+  opacity:1;
+}
+
+/* HERO */
+/* CENTER TEXT */
+.heroText{
+  position:absolute;
+  top:60%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  z-index:3;
+  text-align:center;  
+}
+.hero{
+  position:relative;
+  height:100vh;
+  width:100%;
+  overflow:hidden;
+}
+
+.hero video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  min-width:100%;
+  min-height:100%;
+  transform:translate(-50%, -50%);
+  object-fit:cover;
+  z-index:1;
+}
+
+.heroText h1{
+  font-size:6vw;
+  letter-spacing:4px;
+  font-weight:600;
+}
+
+.heroText h1 span{
+  display:block;
+  font-size:0.6em;
+  opacity:0.9;
+  font-weight:400;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(13,13,13,0) 55%,
+    rgba(13,13,13,0.4) 75%,
+    #0D0D0D 100%
+  );
+  z-index:2;
+  pointer-events:none;
+}
+
+.hero video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  min-width:100%;
+  min-height:100%;
+  transform:translate(-50%, -50%);
+  object-fit:cover;
+  z-index:1;
+}
+
+/* VIDEO SECTIONS */
+.videoSection{
+  padding:120px 8vw;
+}
+
+.heroSub{
+  margin-top:250px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+
+/* My Works текст */
+.heroSub p{
+  font-size:18px;
+  opacity:0.8;
+  letter-spacing:2px;
+}
+
+.heroSub-link{
+  color:inherit;
+  text-decoration:none;
+}
+
+.heroSub-link:hover{
+  opacity:1;
+}
+
+/* Стрелка вниз */
+.arrow{
+  width:20px;
+  height:20px;
+  border-right:2px solid white;
+  border-bottom:2px solid white;
+  margin-top:-2px;
+  margin-left:-3px;
+  transform:rotate(45deg);
+  animation:arrowMove 1.5s infinite;
+}
+
+/* Анимация стрелки */
+@keyframes arrowMove{
+  0%{
+    transform:rotate(45deg) translate(0,0);
+    opacity:0.4;
+  }
+  50%{
+    transform:rotate(45deg) translate(6px,6px);
+    opacity:1;
+  }
+  100%{
+    transform:rotate(45deg) translate(0,0);
+    opacity:0.4;
+  }
+}
+.videoItem{
+  display:flex;
+  gap:40px;
+  margin-bottom:120px;
+  align-items:center;
+}
+
+/* VIDEO */
+.videoBox{
+  flex:2;
+}
+
+.videoBox video{
+  width:100%;
+  border-radius:14px;
+}
+
+/* INFO */
+.videoInfo{
+  flex:1;
+}
+
+.videoInfo h3{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.videoInfo p{
+  opacity:0.7;
+  margin-bottom:6px;
+}
+
+
+.works {
+  padding: 120px 8%;
+  background: #0D0D0D;
+}
+
+.motion-title{
+  font-size:clamp(64px, 7vw, 96px);
+  font-family:"Inter", Arial, sans-serif;
+  font-weight:200;
+  line-height:1;
+  text-align:center;
+  letter-spacing:1px;
+  margin-bottom:72px;
+}
+
+.works-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.works-container .work-card:nth-child(3){
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 40px) / 2);
+}
+
+/* ===== VIDEO CARD ===== */
+
+.work-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  cursor: pointer;
+  background: #0D0D0D;
+  aspect-ratio:16/9;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Видео внутри */
+.work-card video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio:16/9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hover эффект */
+.work-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+}
+
+/* Затемнение */
+.work-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.15);
+  transition: 0.4s;
+  pointer-events: none;
+}
+
+.work-card:hover::after {
+  background: rgba(0,0,0,0);
+}
+
+.sound-toggle{
+  position:absolute;
+  left:50%;
+  bottom:14px;
+  transform:translateX(-50%);
+  padding:10px 16px;
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:999px;
+  background:rgba(13,13,13,0.75);
+  color:#fff;
+  font-size:14px;
+  letter-spacing:0.4px;
+  cursor:pointer;
+  transition:background 0.3s, border-color 0.3s, transform 0.3s;
+  z-index:2;
+}
+
+.sound-toggle:hover{
+  background:rgba(13,13,13,0.95);
+  border-color:rgba(255,255,255,0.45);
+  transform:translateX(-50%) translateY(-2px);
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+  .motion-title{
+    margin-bottom:40px;
+  }
+  .works-container {
+    grid-template-columns: 1fr;
+  }
+  .works-container .work-card:nth-child(3){
+    width:100%;
+  }
+}
+
+/* SCROLL ANIMATION */
+.fade{
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s;
+}
+
+.fade.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.section{
+  padding:120px 8vw;
+  background:#0D0D0D;
+}
+
+.clients-section{
+  padding:140px 4vw 120px;
+  background:#0D0D0D;
+}
+
+.section-title{
+  font-size:clamp(64px, 7vw, 96px);
+  font-family:"Inter", Arial, sans-serif;
+  font-weight:200;
+  line-height:1;
+  text-align:center;
+  letter-spacing:1px;
+  margin-bottom:14px;
+}
+
+.section-subtitle{
+  color:#666;
+  font-size:clamp(14px, 1.2vw, 18px);
+  text-align:center;
+  margin-top:0;
+  margin-bottom:72px;
+}
+
+.work-row{
+  display:flex;
+  align-items:flex-start;
+  gap:72px;
+  width:min(1720px, 100%);
+  margin-left:auto;
+  margin-right:auto;
+  margin-top:0;
+  margin-bottom:70px;
+}
+
+/* ===== VIDEO ===== */
+
+.work-video{
+  flex:1 1 980px;
+  max-width:980px;
+  order:1;
+}
+
+.work-video video{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:20px;
+  background:#111;
+  cursor:pointer;
+  transition:0.4s ease;
+}
+
+.work-row:hover video{
+  transform:scale(1.02);
+}
+
+/* ===== INFO ===== */
+
+.work-info{
+  flex:0 0 560px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  padding:6px 0 0;
+  border-radius:0;
+  background:transparent;
+  border:none;
+  order:2;
+  align-items:center;
+  text-align:center;
+}
+
+.work-info h3{
+  font-weight:600;
+}
+
+.creator-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  text-decoration:none;
+  color:#fff;
+  width:100%;
+}
+
+.creator-link:visited,
+.creator-link:hover,
+.creator-link:active,
+.creator-link:focus{
+  color:#fff;
+}
+
+.creator-link:hover .creator-name{
+  opacity:0.85;
+}
+
+.creator-avatar{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid rgba(255,255,255,0.18);
+  box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  flex-shrink:0;
+}
+
+.work-info h3.creator-name{
+  font-size:56px;
+  color:#ffffff;
+  font-weight:800;
+  text-shadow:none;
+  line-height:1;
+  letter-spacing:0.6px;
+  margin:0;
+}
+
+.work-info p{
+  max-width:520px;
+  color:#d0d0d0;
+  font-size:clamp(23px, 1.18vw, 30px);
+  line-height:1.28;
+  margin-bottom:0;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.work-info span{
+  color:#777;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.subs-note{
+  display:inline-block;
+  margin-left:6px;
+  font-size:40px;
+  font-weight:800;
+  line-height:0.9;
+  color:#f2f2f2;
+  transform:rotate(-28deg) translateY(8px);
+  text-transform:uppercase;
+}
+
+.subs-note .k{
+  color:#ff3b3b;
+}
+
+/* ===== TEXT + VERTICAL VIDEOS ===== */
+.duo-section{
+  padding:120px 8vw;
+  background:#0D0D0D;
+}
+
+.duo-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:64px;
+  width:min(1720px, 100%);
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.duo-text{
+  flex:0 0 520px;
+  margin-left:120px;
+  text-align:center;
+}
+
+.duo-text .creator-link{
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+  align-items:center;
+}
+
+.duo-text h3{
+  font-size:48px;
+  line-height:1.05;
+  letter-spacing:0.5px;
+  margin-bottom:18px;
+}
+
+.duo-text p{
+  color:#d0d0d0;
+  font-size:20px;
+  line-height:1.45;
+}
+
+.duo-videos{
+  flex:1 1 920px;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:24px;
+  max-width:720px;
+}
+
+.duo-card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  max-width:340px;
+}
+
+.duo-card video{
+  width:100%;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  border-radius:18px;
+  background:#111;
+}
+
+.duo-card h4{
+  font-size:18px;
+  letter-spacing:0.4px;
+  opacity:0.85;
+}
+
+.duo-text .creator-name{
+  font-size:56px;
+  font-weight:800;
+}
+
+.duo-text .creator-avatar{
+  width:72px;
+  height:72px;
+  display:block;
+  margin:0 auto 0px;
+}
+
+.knight-section{
+  position:relative;
+  min-height:70vh;
+  width:100%;
+  margin-top:90px;
+  background:#0D0D0D;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:32px 20px 44px;
+}
+
+.knight-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  z-index:1;
+}
+
+.knight-section::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(13,13,13,0.88) 0%,
+    rgba(13,13,13,0.45) 30%,
+    rgba(13,13,13,0.15) 60%,
+    rgba(13,13,13,0) 100%
+  );
+  z-index:2;
+  pointer-events:none;
+}
+
+.knight-content{
+  position:relative;
+  z-index:3;
+  text-align:center;
+}
+
+.knight-title{
+  font-size:clamp(42px, 9vw, 92px);
+  font-family:"Inter", Arial, sans-serif;
+  font-weight:200;
+  letter-spacing:1.6px;
+  text-transform:lowercase;
+  margin-bottom:18px;
+}
+
+.knight-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:420px;
+  min-height:110px;
+  padding:26px 52px;
+  border:2px solid rgba(180,180,180,0.35);
+  border-radius:999px;
+  text-decoration:none;
+  color:#fff;
+  background:rgba(160,160,160,0.12);
+  font-size:44px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-transform:lowercase;
+  box-shadow:
+    0 0 0 3px rgba(180,180,180,0.16),
+    0 0 10px rgba(150,150,150,0.14),
+    0 8px 18px rgba(0,0,0,0.28);
+  transition:box-shadow 0.3s ease, transform 0.3s ease, filter 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.knight-button:hover{
+  background:rgba(160,160,160,0.16);
+  border-color:rgba(200,200,200,0.42);
+  box-shadow:
+    0 0 0 3px rgba(180,180,180,0.12),
+    0 0 8px rgba(150,150,150,0.1),
+    0 6px 12px rgba(0,0,0,0.22);
+  transform:translateY(-2px);
+}
+
+.connect-section{
+  min-height:420px;
+  padding:42px 16px 138px;
+  background:#0D0D0D;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .section-subtitle{
+    margin-bottom:40px;
+  }
+  .videoItem{
+    flex-direction:column;
+  }
+  .work-row{
+    flex-direction:column;
+    align-items:stretch;
+    gap:24px;
+  }
+  .work-video{
+    max-width:100%;
+  }
+  .work-info{
+    flex:1 1 auto;
+    width:100%;
+    max-width:100%;
+    padding:6px 0 0;
+    gap:16px;
+  }
+  .work-info h3.creator-name{
+    font-size:44px;
+  }
+  .creator-avatar{
+    width:58px;
+    height:58px;
+  }
+  .subs-note{
+    font-size:26px;
+    transform:rotate(-20deg) translateY(4px);
+  }
+  .work-info p{
+    max-width:none;
+    font-size:18px;
+  }
+  .duo-row{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .duo-text{
+    flex:1 1 auto;
+  }
+  .duo-text h3{
+    font-size:36px;
+  }
+  .duo-text .creator-name{
+    font-size:44px;
+  }
+  .duo-text .creator-avatar{
+    width:58px;
+    height:58px;
+  }
+  .duo-videos{
+    grid-template-columns:1fr;
+  }
+  .knight-section{
+    min-height:58vh;
+    margin-top:70px;
+    padding-bottom:30px;
+  }
+  .knight-title{
+    margin-bottom:12px;
+  }
+  .connect-section{
+    min-height:300px;
+    padding:26px 12px 94px;
+  }
+  .knight-button{
+    min-width:300px;
+    min-height:84px;
+    padding:18px 30px;
+    font-size:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="believerrrrrr white.svg" alt="Logo">
+  </div>
+  <nav></nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+  <video autoplay muted loop playsinline>
+    <source src="промо 3.mp4" type="video/mp4">
+  </video>
+
+  <div class="heroText">
+    <h1>
+      Motion & Video 
+      <span>Editor</span>
+    </h1>
+    
+  <div class="heroSub">
+    <p><a class="heroSub-link" href="#clients">My Works</a></p>
+    <div class="arrow"></div>
+    </div>
+  </div>
+
+</section>
+<section id="clients" class="clients-section">
+  <h2 class="section-title">Clients</h2>
+  <p class="section-subtitle">Creators & brands I've worked with</p>
+
+ <div class="work-row">
+
+ <div class="work-video">
+    <video class="hover-play" src="Virg Ending.mp4" muted loop playsinline preload="metadata"></video>
+  </div>
+ 
+ <div class="work-info">
+    <a class="creator-link" href="https://www.youtube.com/@virg8755" target="_blank" rel="noopener noreferrer">
+      <h3 class="creator-name">VIRG</h3>
+      <img class="creator-avatar" src="virg.jpg" alt="VIRG avatar">
+    </a>
+    <p>Gaming creator focused on Mobile Legends: Bang Bang with 34K+ YouTube subscribers, producing engaging gameplay, guides, and competitive content.</p>
+    <span>YOUTUBE</span>
+  </div>
+
+</div>
+</section>
+
+<section class="duo-section">
+  <div class="duo-row">
+    <div class="duo-text">
+      <a class="creator-link" href="https://t.me/son_godd" target="_blank" rel="noopener noreferrer">
+      <img class="creator-avatar" src="Егор Настоящий.jpg" alt="Егор Настоящий avatar">
+      <h3 class="creator-name">EGOR NASTOYASHIY</h3>
+      </a>
+      <p>Digital entrepreneur and founder of an online income institute with 25K+ Telegram subscribers, specializing in monetization and digital business education.</p>
+    </div>
+    <div class="duo-videos">
+      <div class="duo-card">
+        <video class="hover-play" src="упорный труд.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="duo-card">
+        <video class="hover-play" src="про табак от Егора Настоящего.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="works">
+  <h2 class="motion-title">Motion</h2>
+
+  <div class="works-container">
+
+    <div class="work-card">
+      <video class="hover-play" src="anim ENG.mp4" muted loop playsinline preload="metadata"></video>
+      <button class="sound-toggle" type="button">Sound off</button>
+    </div>
+
+    <div class="work-card">
+      <video class="hover-play" src="ГОТОВЫЙ.mp4" muted loop playsinline preload="metadata"></video>
+      <button class="sound-toggle" type="button">Sound off</button>
+    </div>
+
+    <div class="work-card">
+      <video class="hover-play" src="Гребенчук переделанный.mp4" muted loop playsinline preload="metadata"></video>
+      <button class="sound-toggle" type="button">Sound off</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="knight-section">
+  <video class="knight-video" autoplay muted loop playsinline>
+    <source src="knight.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section class="connect-section">
+  <a class="knight-button" href="https://discordapp.com/users/1266461705555415042" target="_blank" rel="noopener noreferrer">let's connect</a>
+</section>
+
+<script>
+/* Fade on scroll */
+const faders = document.querySelectorAll(".fade");
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("active");
+    }
+  });
+},{threshold:0.2});
+
+faders.forEach(el=>observer.observe(el));
+
+/* Slow scroll to clients */
+const worksLink = document.querySelector(".heroSub-link");
+const clientsSection = document.querySelector("#clients");
+
+if(worksLink && clientsSection){
+  worksLink.addEventListener("click", (e)=>{
+    e.preventDefault();
+    clientsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+/* Play video on hover */
+const hoverCards = document.querySelectorAll(".work-card, .work-video, .duo-card");
+
+hoverCards.forEach(card=>{
+  const video = card.querySelector(".hover-play");
+  if(!video) return;
+
+  const resetToFirstFrame = () => {
+    video.pause();
+    try{
+      video.currentTime = 0;
+    }catch(e){
+      // ignore if not seekable yet
+    }
+  };
+
+  if(video.readyState >= 1){
+    resetToFirstFrame();
+  }else{
+    video.addEventListener("loadedmetadata", resetToFirstFrame, {once:true});
+  }
+
+  card.addEventListener("mouseenter", ()=>{
+    video.play();
+  });
+
+  card.addEventListener("mouseleave", resetToFirstFrame);
+});
+
+/* Sound toggle */
+const soundButtons = document.querySelectorAll(".sound-toggle");
+
+soundButtons.forEach(button=>{
+  const card = button.closest(".work-card");
+  const video = card ? card.querySelector(".hover-play") : null;
+  if(!video) return;
+
+  const updateLabel = () => {
+    button.textContent = video.muted ? "Sound off" : "Sound on";
+  };
+
+  updateLabel();
+
+  button.addEventListener("click", (e)=>{
+    e.stopPropagation();
+    video.muted = !video.muted;
+    if(!video.paused){
+      // keep playing
+    }else{
+      video.play();
+    }
+    updateLabel();
+  });
+});
+</script>
+
+</body>
+</html>
